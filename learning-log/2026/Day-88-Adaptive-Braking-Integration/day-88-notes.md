@@ -183,4 +183,4 @@ Trial template:
 
 After three trials, report **mean signed error**, **mean absolute error**, **maximum absolute error**, **sample standard deviation** (where meaningful for n=3), and whether all trials were within ±20 mm. Three trials are an exploratory repeatability check, **not** a statistically conclusive reliability claim.
 
-**Do not overwrite `distance_controller.py`. Keep Day 87 as the baseline, and make no tuning changes during the three-trial Day 89 series.**
+
