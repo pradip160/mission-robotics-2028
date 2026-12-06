@@ -10,7 +10,7 @@ class AdaptiveDistanceController(Node):
     def __init__(self): 
 
         self.command_speed = 0.0
-        self.cruise_speed = 0.20 
+        self.cruise_speed = 0.15  
         self.gentle_braking = 0.09 
         self.control_dt = 0.02
 
@@ -19,7 +19,7 @@ class AdaptiveDistanceController(Node):
 
         super().__init__('adaptive_distance_controller')
 
-        self.target_distance = 0.50
+        self.target_distance = 1.00
 
         self.start_x = None 
 
