@@ -1,4 +1,4 @@
- import csv 
+import csv 
 
 
 def interpolate_position(t1, t2, x1, x2, target_time):
@@ -66,6 +66,7 @@ target_time = 100.0027
 
 result = find_surrounding_measurements(test_odometry, target_time) 
 
+
 if result is not None: 
 
     t1, t2, x1, x2 = result
@@ -99,5 +100,49 @@ with open("odometry_adaptive_test1.csv", "r") as file:
         velocity = float(row["velocity"])
         odometry.append({"time": time, "x": x, "y": y, "velocity": velocity})
 
+
+overlap_start = max(ground_truth[0]["time"], odometry[0]["time"])
+overlap_end = min(ground_truth[-1]["time"], odometry[-1]["time"])
+
+
+motion_threshold = 0.01 
+
+first_motion_time = None 
+last_motion_time = None 
+
+moving_samples = 0 
+
+for row in odometry: 
+
+    velocity = row["velocity"]
+    time = row["time"]
+
+    if abs(velocity) > motion_threshold:
+        moving_samples += 1 
+
+        if first_motion_time is None: 
+            first_motion_time = time 
+ 
+        last_motion_time = time 
+
+
+print("Moving samples: ",  moving_samples)
+print("First motion timestamp: ", first_motion_time)
+print("Last motion timestamp: ", last_motion_time)
+
+
+print("\n--- REAL EXPIREMENT DATA ---")
+
+print("Ground truth samples:", len(ground_truth))
+print("Odometry samples:", len(odometry))
+
+print("Ground truth first timestamp:", ground_truth[0]["time"])
+print("Ground truth last timestamp:", ground_truth[-1]["time"])
+
+print("Odometry first timestamp:", odometry[0] ["time"])
+print("Odometry last timestamp:", odometry[-1] ["time"])
+
+print("Overlap start:", overlap_start)
+print("Overlap end:", overlap_end)
 
 
