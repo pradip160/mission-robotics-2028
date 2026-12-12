@@ -126,6 +126,35 @@ for row in odometry:
         last_motion_time = time 
 
 
+window_start = first_motion_time - 1.0 
+window_end = last_motion_time + 1.0
+
+ground_truth_window = []
+odometry_window = []
+
+for row in ground_truth: 
+
+    time = row["time"] 
+
+    if window_start <= time <= window_end: 
+        ground_truth_window.append(row)
+
+for row in odometry: 
+
+    time = row["time"]
+
+    if window_start <= time <= window_end: 
+        odometry_window.append(row)
+
+print("\n --- MOTION WINDOW ---")
+
+print("Ground truth samples:", len(ground_truth_window))
+print("Odometry samples:", len(odometry_window))
+
+if ground_truth_window and odometry_window: 
+    print("First ground truth:", ground_truth_window[0])
+    print("Last ground truth:", ground_truth_window[-1])
+
 print("Moving samples: ",  moving_samples)
 print("First motion timestamp: ", first_motion_time)
 print("Last motion timestamp: ", last_motion_time)
