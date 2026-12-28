@@ -12,11 +12,20 @@ int main()
     double product_price;
     char extra;
 
-    stream >> product_price;
-    stream >> extra;
 
-    std::cout << "Product price: " << product_price << std::endl;
-    std::cout << "extra: " << extra << std::endl;
-    return 0;
+    if (!(stream >> product_price))
+    {
+        std::cout <<"INVALD NUMBER" << std::endl;
+    }
+    else if (stream >> extra)
+    {
+        std::cout << "UNEXPECTED CHARACTERS" << std::endl;
+        std::cout <<"Extra: " << extra << std::endl;
+    }
+    else
+    {
+        std::cout << "VALID NUMBER" << std::endl;
+        std::cout << "Product price: " << product_price << std::endl;
+    }
+
 }
-
