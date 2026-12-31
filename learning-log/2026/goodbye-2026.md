@@ -1,58 +1,39 @@
-# Goodbye, 2026 — The year I found my question
+# Goodbye, 2026 — My first six months in robotics
 
-*31 December 2026 · London*
+*31 December 2026 · Mission World 2028*
 
-I bought an electronics kit in 2024. I wanted to change my life. I used it for two or three weeks and then put it away.
+This year I graduated in computer science and began studying robotics. Looking back through my learning logs, I can see how much my questions changed in six months. In June, I wanted to know how to make a robot move. By December, I was trying to understand how well it could stop.
 
-This December, I took it out again.
+## A question from the kitchen
 
-I had a little battery in front of me. The meter read 1.556 volts. I swapped the probes and saw a minus sign. Then I put both probes on the same end of the battery and got almost zero.
+My experience working in restaurants gave me a problem I wanted to investigate. Imagine carrying a bowl of soup when someone steps into your path. Your feet stop, but the soup keeps moving.
 
-Somewhere between buying that kit and picking it up again, I had finished a computer science degree. And there I was, still trying to explain what a volt was.
+**How early should a delivery robot begin braking to protect the person in front of it and minimise the risk of spilling its load?**
 
-That was hard to admit.
+That question gave me a reason to study sensor timing, velocity and braking distance together. I began building a restaurant delivery robot in ROS 2 and Gazebo, where I could change one condition at a time and observe the result.
 
-## The part of the year I want to keep
+## Moments worth remembering
 
-In May I finished my degree at the University of West London. In July I graduated. I was the first person in my family to finish a bachelor’s degree. When I think about what it took to get there, I think about my parents, my sister and all the hours in London kitchens that paid for my education.
+In September, I ran `ros2 node list` and saw `/odometry_node` in the terminal. It was a small milestone. I had a working node, and a new question followed almost immediately. How could I check whether the robot’s estimate of its movement was accurate?
 
-I wish I had given myself a little more time to be proud of that.
+In October, I explored the geometry of a two-link robotic leg. I calculated where the foot would land from the joint angles, then worked backwards from a target position. Using the resulting angles to recover the original target gave me a way to check my own calculations.
 
-I sent hundreds of job applications. I got three interviews and went no further. I went back to the kitchen. It hurt to finish something that had taken so much from all of us and still have no good answer when someone asked what came next.
+In November, I compared braking strategies. A gentler stop required more room. A delayed response used up some of that room before braking even began. I started recording the assumptions behind each test so I could explain why two runs produced different results.
 
-Around the end of June, I started learning robotics. Eventually, a question from the place where I worked followed me home.
+December brought my favourite debugging lesson of the year. Gazebo showed nearly a metre of travel, while my analysis reported zero displacement from odometry. I checked the raw readings and found that my loop kept reusing the starting position. After I corrected it and aligned all 564 measurements by time, the two displacement estimates differed by **0.46 mm at the final timestamp**.
 
-**If a robot is carrying a bowl of soup and someone steps in front of it, how should it stop?**
+That figure describes the endpoint of one simulated run. The part I’m proudest of is that I could trace the discrepancy back to a specific line of reasoning, fix the code and explain why the result changed.
 
-I know what it feels like to carry something full through a busy restaurant. Your feet can stop and the soup keeps moving. I wanted to know how early the robot would have to notice someone, how gently it could slow down and when it would have to accept a spill to avoid hitting a person.
+## What I’m taking into 2027
 
-For once, years in a kitchen gave me a question I wanted to spend years answering.
+I ended the year working through C++ functions, revisiting mechanics and measuring a 1.5 V cell with a multimeter. Those exercises exposed gaps in my understanding and helped me decide where to start next year.
 
-## What I can take into January
+In 2027, I want to compare fixed and adaptive braking under the same conditions, publish the data and make the experiments easy to reproduce. I also want to connect what I learn about electronics to the decisions my software makes. Whether a real bowl of soup stays level is still an open question.
 
-I built parts of a restaurant robot in ROS 2 and Gazebo. I worked on what should happen when a sensor goes quiet. I compared braking decisions and tested what my C++ code did when velocity crossed zero. I still have a long way to go before I can put a bowl on a real robot and trust it.
+Six months ago, I couldn’t have described the experiment I want to run next. Now I can. That’s the change I’ll remember most about 2026.
 
-Some days the most honest entry in my notebook was a subtraction problem. On the train I tried to picture electrons moving through copper. At home I got confused about whether four withdrawals came from the same bank account. I had to slow down and ask what actually changed from one line to the next.
+Goodbye, 2026. I’ll close this year’s log with the same words I used at the end of so many study sessions.
 
-Tonight I still feel the distance between what I know and the labs I hope to join. I still want a fully funded research Master’s in 2028. I want to work with my hands as well as write software. I want to build something useful enough that someone will keep using it long after I am gone.
-
-Earlier today I wondered how I could dream so high when I was struggling with the basics. I want to leave a fair answer here for the next time I feel that way.
-
-I can be proud of graduating and still need help with algebra. I can be tired after a shift and go to sleep with a problem unfinished. I can come back to it tomorrow.
-
-## To the Pradip who opens this a year from now
-
-When you read this, find the first page where you drew that battery. Can you explain the minus sign now? Can you show me one prediction you got wrong, the measurement that changed your mind and what you did differently afterwards?
-
-And when you call home, I hope sometimes you get to talk about ordinary things. I hope you know how everyone is doing. I hope they know how you are doing too.
-
-Thank you, 2026, for the degree my family helped me finish, for the question I brought home from the kitchen, and for the evening I opened that old kit again.
-
-In 2024, I put it away after a few weeks.
-
-This time, I know what I want to build.
-
-Goodbye, 2026.
+**Let’s continue tomorrow.**
 
 *Pradip Mainali*
-
